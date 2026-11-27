@@ -1,0 +1,68 @@
+{
+  "name": "wasel-music",
+  "version": "1.0.0",
+  "description": "واصل للموسيقى - مشغل موسيقى وفيديو محلي بتصميم GNOME/Adwaita",
+  "main": "main/index.js",
+  "author": {
+    "name": "Wasel",
+    "email": "mouad.kennedy.2001@gmail.com"
+  },
+  "homepage": "https://github.com/mouadkennedy2001/wasel-music",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icon": "node scripts/sync-icon.js",
+    "build:linux": "electron-builder --linux",
+    "build:lintar": "electron-builder --linux tar.gz",
+    "build:appimage": "electron-builder --linux AppImage",
+    "build:deb": "electron-builder --linux deb",
+    "build:rpm": "electron-builder --linux rpm",
+    "build:win": "electron-builder --win",
+    "build:all": "electron-builder --linux --win"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "music-metadata": "^10.9.1"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.wasel.music",
+    "productName": "واصل للموسيقى",
+    "files": [
+      "main/**/*",
+      "preload/**/*",
+      "renderer/**/*",
+      "lang/**/*",
+      "assets/**/*",
+      "icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "AudioVideo",
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png",
+      "executableName": "wasel-music",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}

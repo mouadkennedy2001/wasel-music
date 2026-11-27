@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: waselfile:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: blob: waselfile:; media-src 'self' data: file: blob: waselfile:; font-src 'self' data:; connect-src 'self' file: waselfile:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واصل للموسيقى</title>
+  <link rel="stylesheet" href="css/adwaita.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- مكتبة أيقونات SVG محلية بالكامل -->
+<svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5z" fill="currentColor" stroke="none"/><rect x="16.5" y="5" width="2.6" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5.5v13L9 12z" fill="currentColor" stroke="none"/><rect x="4.9" y="5" width="2.6" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M17 3.5l3.5 3.5L17 10.5M17 13.5l3.5 3.5L17 20.5M3.5 7h3.2c4.8 0 5.8 10 10.8 10h3M3.5 17h3.2c1.7 0 3-1.7 4.1-3.7M14.2 9.2c1-1.7 2.2-2.2 3.3-2.2h3"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3.5 3.5L17 9.5M20.5 6H7.5A4 4 0 0 0 3.5 10v2M7 21.5L3.5 18 7 14.5M3.5 18h13a4 4 0 0 0 4-4v-2"/></symbol>
+  <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="M17 2.5l3.5 3.5L17 9.5M20.5 6H7.5A4 4 0 0 0 3.5 10v2M7 21.5L3.5 18 7 14.5M3.5 18h13a4 4 0 0 0 4-4v-2"/><path d="M11.5 10.2 13.3 9v6"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4 20.5 20.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5a2 2 0 0 1 2-2h4.2l2 2.4H19a2 2 0 0 1 2 2v9.1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6.2l10-2.2v11.4"/><ellipse cx="6.4" cy="18" rx="2.6" ry="2.2"/><ellipse cx="16.4" cy="15.4" rx="2.6" ry="2.2"/></symbol>
+  <symbol id="i-album" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3a9 9 0 0 1 0 18"/></symbol>
+  <symbol id="i-artist" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3 9.5h18M8 5v4.5M16 5v4.5M9 12.5h6v4H9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.2A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.7C20 15.2 12 20 12 20z"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6.5h11M4 12h11M4 17.5h7M18.5 9v9.5"/><circle cx="18.5" cy="18.5" r="2"/><path d="M18.5 9l3-2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1-2.8-2.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2.8-2.8.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2.8 2.8-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21v4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.4"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><rect x="8" y="5" width="11" height="11" rx="1.4"/><path d="M16 16v2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.8h6V7M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h6.2a1.5 1.5 0 0 0 1.5-1.3L17.5 7M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.8 6M20 4v7h-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
+
+<div id="app" class="app">
+  <!-- شريط العنوان على نمط GNOMEHeaderBar -->
+  <header class="titlebar">
+    <div class="titlebar-start">
+      <button id="nav-back" class="icon-btn" data-i18n-title="back" title="رجوع" disabled><svg><use href="#i-back"/></svg></button>
+      <button id="nav-forward" class="icon-btn" data-i18n-title="forward" title="تقدم" disabled><svg><use href="#i-forward"/></svg></button>
+      <span class="titlebar-separator"></span>
+      <button id="quick-add" class="pill-btn" data-i18n-title="addFiles" title="إضافة ملفات"><svg><use href="#i-plus"/></svg><span data-i18n="addFiles">إضافة</span></button>
+    </div>
+    <div class="titlebar-title"><img src="../assets/icon.png" alt="" class="title-icon" data-i18n-alt="appIconAlt"><span id="window-title">واصل للموسيقى</span></div>
+    <div class="titlebar-end">
+      <button id="theme-toggle" class="icon-btn" data-i18n-title="themeToggle" title="تبديل المظهر"><svg><use href="#i-sun"/></svg></button>
+      <button id="search-toggle" class="icon-btn" data-i18n-title="search" title="بحث"><svg><use href="#i-search"/></svg></button>
+      <span class="titlebar-separator"></span>
+      <div class="window-controls">
+        <button id="win-min" class="win-btn" data-i18n-title="minimize" title="تصغير"><svg><use href="#i-minimize"/></svg></button>
+        <button id="win-max" class="win-btn" data-i18n-title="maximize" title="تكبير"><svg><use href="#i-maximize"/></svg></button>
+        <button id="win-close" class="win-btn close" data-i18n-title="close" title="إغلاق"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="../assets/icon.png" alt="شعار واصل للموسيقى" data-i18n-alt="appIconAlt">
+        <div><strong data-i18n="brandName">واصل</strong><small data-i18n="brandSub">للموسيقى</small></div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="library"><svg><use href="#i-music"/></svg><span data-i18n="library">المكتبة</span></button>
+        <button class="nav-item" data-view="albums"><svg><use href="#i-album"/></svg><span data-i18n="albums">الألبومات</span></button>
+        <button class="nav-item" data-view="artists"><svg><use href="#i-artist"/></svg><span data-i18n="artists">الفنانون</span></button>
+        <button class="nav-item" data-view="videos"><svg><use href="#i-video"/></svg><span data-i18n="videos">الفيديو</span></button>
+        <button class="nav-item" data-view="favorites"><svg><use href="#i-heart"/></svg><span data-i18n="favorites">المفضلة</span></button>
+        <button class="nav-item" data-view="queue"><svg><use href="#i-queue"/></svg><span data-i18n="queue">قائمة التشغيل</span></button>
+      </nav>
+
+      <div class="sidebar-heading">
+        <span data-i18n="folders">المجلدات</span>
+        <button id="add-folder" class="icon-btn tiny" data-i18n-title="addFolder" title="إضافة مجلد"><svg><use href="#i-plus"/></svg></button>
+      </div>
+      <div id="folder-list" class="folder-list"></div>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><svg><use href="#i-settings"/></svg><span data-i18n="settings">الإعدادات</span></button>
+        <div class="sidebar-info" id="sidebar-info">0 مقطع</div>
+      </div>
+    </aside>
+
+    <!-- المحتوى -->
+    <main class="main" id="main">
+      <div class="searchbar" id="searchbar">
+        <svg><use href="#i-search"/></svg>
+        <input id="search-input" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن أغنية، فنان، أو ألبوم…" autocomplete="off">
+        <button id="search-clear" class="icon-btn tiny" data-i18n-title="clearSearch" title="مسح"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <section class="view active" id="view-library">
+        <div class="page-head">
+          <h1 data-i18n="library">المكتبة</h1>
+          <div class="head-actions">
+            <button id="shuffle-all" class="pill-btn subtle"><svg><use href="#i-shuffle"/></svg><span data-i18n="shuffleAll">عشوائي</span></button>
+            <button id="refresh-lib" class="icon-btn" data-i18n-title="refreshInfo" title="تحديث المعلومات"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <img src="../assets/icon.png" alt="شعار واصل للموسيقى" class="empty-app-icon" data-i18n-alt="appIconAlt">
+          <h2 data-i18n="emptyWelcome">مرحباً بك في واصل للموسيقى</h2>
+          <p data-i18n="emptyDesc">أضف مجلداً من موسيقاك أو ملفات فيديو للبدء. كل شيء يعمل محلياً على جهازك.</p>
+          <div class="empty-actions">
+            <button id="empty-add-folder" class="pill-btn accent"><svg><use href="#i-folder"/></svg><span data-i18n="addFolder">إضافة مجلد</span></button>
+            <button id="empty-add-files" class="pill-btn"><svg><use href="#i-plus"/></svg><span data-i18n="addFiles">إضافة ملفات</span></button>
+          </div>
+          <div class="drop-hint" data-i18n="dropHint">يمكنك أيضاً سحب الملفات وإفلاتها هنا</div>
+        </div>
+        <div id="library-content" class="library-content hidden">
+          <div class="list-heading">
+            <span class="col-title" data-i18n="colTitle">العنوان</span>
+            <span class="col-artist" data-i18n="colArtist">الفنان</span>
+            <span class="col-album" data-i18n="colAlbum">الألبوم</span>
+            <span class="col-time" data-i18n="colDuration">المدة</span>
+          </div>
+          <div id="track-list" class="track-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-albums">
+        <div class="page-head"><h1 data-i18n="albums">الألبومات</h1></div>
+        <div id="album-grid" class="card-grid"></div>
+      </section>
+
+      <section class="view" id="view-artists">
+        <div class="page-head"><h1 data-i18n="artists">الفنانون</h1></div>
+        <div id="artist-grid" class="card-grid"></div>
+      </section>
+
+      <section class="view" id="view-videos">
+        <div class="page-head"><h1 data-i18n="videos">الفيديو</h1></div>
+        <div id="video-grid" class="card-grid"></div>
+      </section>
+
+      <section class="view" id="view-favorites">
+        <div class="page-head"><h1 data-i18n="favorites">المفضلة</h1></div>
+        <div id="favorite-list" class="track-list"></div>
+      </section>
+
+      <section class="view" id="view-queue">
+        <div class="page-head">
+          <h1 data-i18n="queue">قائمة التشغيل</h1>
+          <button id="clear-queue" class="pill-btn subtle"><svg><use href="#i-trash"/></svg><span data-i18n="clearQueue">إفراغ</span></button>
+        </div>
+        <div id="queue-list" class="track-list"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-head"><h1 data-i18n="settings">الإعدادات</h1></div>
+        <div class="settings-box">
+          <div class="setting-row">
+            <div><strong data-i18n="language">اللغة</strong><small data-i18n="languageDesc">اختر لغة واجهة التطبيق</small></div>
+            <div class="segmented" id="language-segmented">
+              <button data-lang="ar" class="active" data-i18n="arabic">العربية</button>
+              <button data-lang="en" data-i18n="english">English</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="settingsTheme">المظهر</strong><small data-i18n="themeDesc">اختر بين الوضع الفاتح والداكن أو اتبع النظام</small></div>
+            <div class="segmented" id="theme-segmented">
+              <button data-theme="light" data-i18n="lightTheme">فاتح</button>
+              <button data-theme="dark" data-i18n="darkTheme">داكن</button>
+              <button data-theme="system" class="active" data-i18n="system">النظام</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="mediaKeys">مفاتيح الوسائط</strong><small data-i18n="mediaKeysDesc">التحكم بالتشغيل من مفاتيح الوسائط في لوحة المفاتيح</small></div>
+            <span class="badge" data-i18n="enabled">مفعّل</span>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="accent">لون التمييز</strong><small data-i18n="accentDesc">اختر لون عناصر الواجهة كما في إعدادات GNOME</small></div>
+            <div class="accent-swatches" id="accent-swatches">
+              <button class="accent-swatch active" data-accent="blue" style="--swatch:#3584e4" data-i18n-title="blue" title="أزرق"></button>
+              <button class="accent-swatch" data-accent="green" style="--swatch:#26a269" data-i18n-title="green" title="أخضر"></button>
+              <button class="accent-swatch" data-accent="orange" style="--swatch:#e5a50a" data-i18n-title="orange" title="برتقالي"></button>
+              <button class="accent-swatch" data-accent="red" style="--swatch:#e01b24" data-i18n-title="red" title="أحمر"></button>
+              <button class="accent-swatch" data-accent="purple" style="--swatch:#9141ac" data-i18n-title="purple" title="بنفسجي"></button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="formats">دعم الصيغ</strong><small data-i18n="formatsDesc">يتم التحويل تلقائياً للصيغ غير المدعومة أصلياً</small></div>
+            <span class="badge" id="ffmpeg-badge">—</span>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="libraryLocation">موقع المكتبة</strong><small data-i18n="libraryLocationDesc">تحفظ بياناتك محلياً في مجلد التطبيق</small></div>
+            <span class="badge" data-i18n="local100">محلي 100%</span>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="clearLibrary">إفراغ المكتبة</strong><small data-i18n="clearLibraryDesc">إزالة كل الملفات والمجلدات من القائمة دون حذفها من القرص</small></div>
+            <button id="clear-library" class="pill-btn subtle" data-i18n="clear">إفراغ</button>
+          </div>
+          <div class="setting-row">
+            <div class="about-cell">
+              <img src="../assets/icon.png" alt="" class="about-icon" data-i18n-alt="appIconAlt">
+              <div><strong data-i18n="appName">واصل للموسيقى</strong><small id="version-info">واصل للموسيقى</small></div>
+            </div>
+            <button id="about-btn" class="pill-btn subtle" data-i18n="about">حول</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view video-view" id="view-video">
+        <div class="video-stage" id="video-stage">
+          <video id="media" playsinline></video>
+        </div>
+        <button id="video-back" class="pill-btn subtle video-back" data-i18n-title="videoBack"><svg><use href="#i-back"/></svg><span data-i18n="videoBack">العودة</span></button>
+      </section>
+
+      <div id="drag-overlay" class="drag-overlay hidden">
+        <div><svg><use href="#i-plus"/></svg><strong data-i18n="dropTitle">أفلت الملفات هنا للإضافة</strong></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- شريط التشغيل -->
+  <footer class="playbar">
+    <div class="playbar-track">
+      <div class="cover-box" id="playing-cover"><svg><use href="#i-music"/></svg></div>
+      <div class="track-meta">
+        <div class="track-title" id="playing-title">لا شيء قيد التشغيل</div>
+        <div class="track-artist" id="playing-artist">—</div>
+      </div>
+      <button id="favorite-btn" class="icon-btn tiny" data-i18n-title="favorite" title="مفضلة"><svg><use href="#i-heart"/></svg></button>
+    </div>
+
+    <div class="playbar-center">
+      <div class="controls">
+        <button id="shuffle-btn" class="icon-btn" data-i18n-title="shuffleAll" title="عشوائي"><svg><use href="#i-shuffle"/></svg></button>
+        <button id="prev-btn" class="icon-btn" data-i18n-title="prev" title="السابق"><svg><use href="#i-prev"/></svg></button>
+        <button id="play-btn" class="icon-btn play" data-i18n-title="play" title="تشغيل"><svg><use href="#i-play"/></svg></button>
+        <button id="next-btn" class="icon-btn" data-i18n-title="next" title="التالي"><svg><use href="#i-next"/></svg></button>
+        <button id="repeat-btn" class="icon-btn" data-i18n-title="repeatOff" title="تكرار"><svg><use href="#i-repeat"/></svg></button>
+      </div>
+      <div class="progress-row">
+        <span id="current-time" class="time">0:00</span>
+        <input id="seek" class="slider seek" type="range" min="0" max="1000" value="0" data-i18n-aria="progress" aria-label="التقدم">
+        <span id="total-time" class="time">0:00</span>
+      </div>
+    </div>
+
+    <div class="playbar-end">
+      <button id="mute-btn" class="icon-btn" data-i18n-title="mute" title="كتم"><svg><use href="#i-volume"/></svg></button>
+      <input id="volume" class="slider volume" type="range" min="0" max="100" value="80" data-i18n-aria="volume" aria-label="مستوى الصوت">
+      <button id="queue-toggle" class="icon-btn" data-i18n-title="queue" title="قائمة التشغيل"><svg><use href="#i-queue"/></svg></button>
+      <button id="fullscreen-btn" class="icon-btn" data-i18n-title="fullscreen" title="ملء الشاشة"><svg><use href="#i-fullscreen"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="menu" class="context-menu hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
